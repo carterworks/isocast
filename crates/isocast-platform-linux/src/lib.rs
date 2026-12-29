@@ -1,6 +1,7 @@
 //! Linux desktop capture, Vulkan compositing and H.264 encoding.
 #![cfg(target_os = "linux")]
 
+mod annexb;
 mod audio;
 mod browser;
 mod camera;
@@ -10,6 +11,7 @@ pub mod frames;
 pub mod hotkeys;
 mod media;
 pub mod network;
+mod nv12;
 mod nvenc;
 mod pipewire_audio;
 mod pipewire_video;
