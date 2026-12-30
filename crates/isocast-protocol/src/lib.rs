@@ -2224,6 +2224,13 @@ pub struct EncoderOption {
     pub codec: Codec,
     pub label: String,
     pub containers: Vec<Container>,
+    /// This machine's hardware encoders for the codec. Only the engine knows:
+    /// absent when there are none, and from the setup schema.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hardware: Vec<String>,
+    /// Why hardware encoders for the codec can't be used, when none can.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unavailable: Vec<String>,
 }
 
 impl Codec {
@@ -2295,6 +2302,8 @@ impl Codec {
                 }
                 .into(),
                 containers: codec.containers().to_vec(),
+                hardware: Vec::new(),
+                unavailable: Vec::new(),
             })
             .collect()
     }

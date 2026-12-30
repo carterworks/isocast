@@ -364,7 +364,8 @@ pub enum Method {
     VirtualCameraRemove,
     /// Stop recording if needed, then exit the daemon.
     Shutdown,
-    /// Recording codec labels and supported containers; returns EncoderOption[].
+    /// Recording codec labels, supported containers and this machine's
+    /// hardware encoders; returns EncoderOption[].
     EncoderOptions,
     /// Leave Studio Mode by clearing the staged preview. Returns Switched.
     ClearPreview,

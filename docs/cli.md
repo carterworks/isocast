@@ -211,7 +211,7 @@ Commands:
   logs         Read structured logs (also works when the daemon is stopped)
   hotkeys      Customize profile hotkeys, including global keys and push-to-talk
   cue          Cues: the engine runs a queued action by itself when an on-screen countdown ends, after a while or at a time, so a run of show needs nobody connected
-  encoders     List recording codecs and the containers each supports
+  encoders     List recording codecs, the containers each supports and this machine's hardware encoders for it
   gpu-adapter  Show the daemon's graphics adapter identity (Windows DX12 LUID)
   setup        Work with setup files
   template     Make a whole stream setup from a template: starting, live, camera, break and ending scenes with this machine's devices
@@ -910,7 +910,7 @@ Options:
 ## isocast encoders
 
 ```text
-List recording codecs and the containers each supports
+List recording codecs, the containers each supports and this machine's hardware encoders for it
 
 Usage: isocast encoders [OPTIONS]
 

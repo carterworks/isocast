@@ -488,7 +488,7 @@ Displays, windows, cameras (capture cards, Continuity Camera, iPhone screens ove
 
 ## list_encoder_options
 
-List recording encoders with their display labels and supported containers. Use this before changing program or ISO encoder settings.
+List recording encoders with their display labels, supported containers and this machine's hardware encoders (or why none can be used). Use this before changing program or ISO encoder settings.
 
 ## list_plugins
 

@@ -87,8 +87,30 @@ pub struct VideoEncoders {
     pub hardware: Vec<String>,
     /// On the CPU: where recording falls back to without hardware.
     pub software: Vec<String>,
-    /// Reasons a hardware encoder could not be opened during discovery.
+    /// Reasons a hardware encoder could not be opened during discovery. Linux
+    /// gives them only when none could.
     pub unavailable: Vec<String>,
+}
+
+impl VideoEncoders {
+    /// [`Codec::options`](isocast_protocol::Codec::options) with the hardware
+    /// encoders for each. Every backend's names contain the codec family's.
+    pub fn options(&self) -> Vec<isocast_protocol::EncoderOption> {
+        let mut options = isocast_protocol::Codec::options();
+        for option in &mut options {
+            let family = option.label.split(' ').next().unwrap_or_default();
+            let of = |names: &[String]| -> Vec<String> {
+                names
+                    .iter()
+                    .filter(|name| name.contains(family))
+                    .cloned()
+                    .collect()
+            };
+            option.hardware = of(&self.hardware);
+            option.unavailable = of(&self.unavailable);
+        }
+        options
+    }
 }
 
 pub use isocast_media_protocol::{MediaInfo, MediaPart, MediaReader, SAMPLE_RATE};

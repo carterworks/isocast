@@ -201,7 +201,8 @@ enum Command {
         #[command(subcommand)]
         command: cue::CueCommand,
     },
-    /// List recording codecs and the containers each supports.
+    /// List recording codecs, the containers each supports and this machine's
+    /// hardware encoders for it.
     Encoders {
         #[arg(long)]
         json: bool,
@@ -1875,6 +1876,12 @@ fn run(cli: Cli) -> Result<ExitCode> {
                             .collect::<Vec<_>>()
                             .join(", ")
                     );
+                    for name in option.hardware {
+                        println!("  hardware: {name}");
+                    }
+                    for reason in option.unavailable {
+                        println!("  unavailable: {reason}");
+                    }
                 }
             }
             Ok(ExitCode::SUCCESS)

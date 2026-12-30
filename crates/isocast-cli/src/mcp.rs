@@ -568,7 +568,7 @@ struct StreamKeyTargetParams {
 #[tool_router]
 impl Isocast {
     #[tool(
-        description = "List recording encoders with their display labels and supported containers. Use this before changing program or ISO encoder settings.",
+        description = "List recording encoders with their display labels, supported containers and this machine's hardware encoders (or why none can be used). Use this before changing program or ISO encoder settings.",
         annotations(read_only_hint = true)
     )]
     async fn list_encoder_options(

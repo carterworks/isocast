@@ -6524,8 +6524,22 @@
             },
             "type": "array"
           },
+          "hardware": {
+            "description": "This machine's hardware encoders for the codec. Only the engine knows:\nabsent when there are none, and from the setup schema.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "label": {
             "type": "string"
+          },
+          "unavailable": {
+            "description": "Why hardware encoders for the codec can't be used, when none can.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -32575,7 +32589,7 @@
       "summary": "Stop recording if needed, then exit the daemon."
     },
     {
-      "description": "Recording codec labels and supported containers; returns EncoderOption[].",
+      "description": "Recording codec labels, supported containers and this machine's\nhardware encoders; returns EncoderOption[].",
       "name": "encoder_options",
       "paramStructure": "by-name",
       "params": [],
@@ -32588,7 +32602,7 @@
           "type": "array"
         }
       },
-      "summary": "Recording codec labels and supported containers; returns EncoderOption[]."
+      "summary": "Recording codec labels, supported containers and this machine's hardware encoders; returns EncoderOption[]."
     },
     {
       "description": "Leave Studio Mode by clearing the staged preview. Returns Switched.",
