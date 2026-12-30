@@ -85,8 +85,8 @@ What it needs (install with your package manager)
   NVENC. AMD and Intel GPUs use VA-API: libva, its DRM library and a driver
   for the GPU that can encode H.264. Without one, encoding uses the CPU.
   `isocast doctor` names the encoder found or the reason there is none.
-    Debian/Ubuntu: libva2 libva-drm2, and mesa-va-drivers (AMD) or
-                   intel-media-va-driver-non-free (Intel)
+    Debian/Ubuntu: libva2 libva-drm2 va-driver-all (AMD and Intel; Intel's
+                   Broadwell needs intel-media-va-driver-non-free)
     Fedora:        libva, and from RPM Fusion mesa-va-drivers-freeworld (AMD)
                    or intel-media-driver (Intel)
     Arch:          libva, and mesa (AMD) or intel-media-driver (Intel)
@@ -117,6 +117,8 @@ Known gaps in this preview
 - Recording and streaming are H.264 only, with AAC: NVIDIA NVENC or VA-API
   (AMD/Intel) when available, else software encoding (OpenH264). Previews
   are decoded in software. VA-API encoding has been tested on AMD only.
+  Intel GPUs from Skylake to Rocket Lake may need the kernel option
+  i915.enable_guc=2 to stream with it; otherwise streams use the CPU.
 - The virtual camera needs a v4l2loopback device you set up yourself; Isocast
   never loads the module or asks for root.
 - Updates are manual (install a newer release tarball or .deb).

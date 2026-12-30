@@ -136,6 +136,8 @@ case $shlibs in
 *libwebkitgtk-6.0-4*) ;;
 *) echo "package-deb: isocast-browser is packaged but Depends lacks libwebkitgtk-6.0-4: $shlibs" >&2; exit 1 ;;
 esac
+# Recommends has no "| va-driver" after va-driver-all: from Ubuntu 26.04 and
+# Debian 14 Mesa provides that, which would leave out Intel's driver.
 size=$(du -sk --exclude=DEBIAN "$root" | cut -f1)
 cat >"$root/DEBIAN/control" <<CONTROL
 Package: isocast
@@ -144,7 +146,7 @@ Architecture: $arch
 Maintainer: $maintainer
 Installed-Size: $size
 Depends: $shlibs, $runtime
-Recommends: $pw (>= 1.0.5), pipewire, wireplumber, xdg-desktop-portal, xdg-utils, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-libav
+Recommends: $pw (>= 1.0.5), pipewire, wireplumber, xdg-desktop-portal, xdg-utils, libva2, libva-drm2, va-driver-all, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-libav
 Section: video
 Priority: optional
 Homepage: https://isocast.com

@@ -18,6 +18,8 @@ Requires:       vulkan-loader libglvnd-egl libwayland-client libwayland-cursor l
 Requires:       libxkbcommon libxkbcommon-x11 gstreamer1-plugins-base gtk4 webkitgtk6.0
 Recommends:     mesa-vulkan-drivers gstreamer1-plugins-good gstreamer1-plugin-libav
 Recommends:     xdg-desktop-portal pipewire openh264 >= 2.6
+# Fedora's own VA-API drivers leave out H.264; RPM Fusion's can't be named here.
+Recommends:     libva
 
 %description
 Isocast records a scene and its individual sources with one engine controlled

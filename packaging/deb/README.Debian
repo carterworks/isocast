@@ -22,8 +22,9 @@ Cisco Systems, Inc.
 
 `isocast-openh264-install --remove` removes only Cisco's library; a compatible
 system library can still be used. Without either, Isocast still starts and a
-supported NVIDIA encoder can still encode H.264. `isocast doctor` names the
-codec in use or explains why it is unavailable.
+supported GPU can still encode H.264: NVIDIA through NVENC, AMD and Intel
+through VA-API. `isocast doctor` names the codec in use or explains why it is
+unavailable.
 
 Removing the package
 --------------------
