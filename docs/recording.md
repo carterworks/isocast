@@ -280,7 +280,7 @@ the separately reproduced, intermittent raw-ISO video stalls under contention.
 - `hevc`: hardware HEVC, 8-bit Main or 10-bit Main 10; the default on macOS
   and Windows (Linux recording supports `h264` only).
 - `h264`: H.264, 8-bit only (the default and only recording codec on Linux,
-  using NVENC when available or OpenH264 software encoding otherwise;
+  using NVENC or VA-API when available, or OpenH264 software encoding otherwise;
   hardware-only on macOS). The quality names select the same numeric values;
   the HEVC depth promotion does not apply.
 - `prores422_proxy`, `prores422_lt`, `prores422`, `prores422_hq`,
@@ -305,12 +305,13 @@ fragment may be lost. Windows and Linux write fragmented MOV/MP4 files through
 pause/commit and Stop; Linux also syncs every second).
 
 On macOS, H.264 and HEVC require the hardware encoder instead of falling back
-to a CPU-heavy software encoder under contention. On Linux, recording opens
-NVENC when available and otherwise falls back to OpenH264 software H.264
-(never switching mid-file). Setting `ISOCAST_CRASH_SAFE=0` on macOS still
-selects the legacy `AVAssetWriter` path (2-second fragments, no flush on
-pause, independent bounded video/audio queues). Capture pixel buffers are
-retained, not copied.
+to a CPU-heavy software encoder under contention. On Linux, recording tries
+NVENC (NVIDIA), then VA-API (AMD and Intel), and otherwise falls back to
+OpenH264 software H.264 (never switching mid-file). `isocast doctor` and
+`isocast encoders` name the hardware encoder found, or why there is none.
+Setting `ISOCAST_CRASH_SAFE=0` on macOS still selects the legacy
+`AVAssetWriter` path (2-second fragments, no flush on pause, independent
+bounded video/audio queues). Capture pixel buffers are retained, not copied.
 
 The M4 Max synthetic flagship is not yet qualified for zero-drop recording:
 video-input back-pressure can still fill writer queues when recording two

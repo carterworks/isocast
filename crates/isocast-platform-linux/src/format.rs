@@ -4,8 +4,8 @@
 use anyhow::{Result, bail};
 use isocast_protocol::{Codec, Container, Encoder as EncoderSettings};
 
-/// Both Linux recording encoders (NVENC and OpenH264) accept the same
-/// geometry and frame-rate range.
+/// The range every Linux recording encoder is offered; VA-API drivers may take
+/// less, and then refuse at open.
 const MIN_DIMENSION: u32 = 16;
 const MAX_LONG_DIMENSION: u32 = 3840;
 const MAX_SHORT_DIMENSION: u32 = 2160;

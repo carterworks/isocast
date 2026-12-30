@@ -42,6 +42,9 @@ fn main() {
     println!("cargo:rerun-if-changed=native/nvenc.c");
     println!("cargo:rerun-if-changed=native/nvenc.h");
     println!("cargo:rerun-if-changed=native/tiled.c");
+    println!("cargo:rerun-if-changed=native/vaapi.c");
+    println!("cargo:rerun-if-changed=native/vaapi.h");
+    println!("cargo:rerun-if-changed=native/va_h264.h");
     println!("cargo:rerun-if-changed=../isocast-platform-windows/native/nvEncodeAPI.h");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("linux") {
         return;
@@ -53,6 +56,11 @@ fn main() {
         .flag("-isystem../isocast-platform-windows/native")
         .file("native/nvenc.c")
         .compile("isocast_linux_nvenc");
+    // libva and its driver are loaded at runtime too, never linked here.
+    cc::Build::new()
+        .std("c11")
+        .file("native/vaapi.c")
+        .compile("isocast_linux_vaapi");
     let mut tiled = cc::Build::new();
     tiled.std("c11");
     warn_if_missing_vulkan_headers(&tiled);

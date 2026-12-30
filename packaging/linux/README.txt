@@ -81,6 +81,15 @@ What it needs (install with your package manager)
     Debian/Ubuntu: gstreamer1.0-libav gstreamer1.0-plugins-good
     Fedora:        gstreamer1-plugin-libav gstreamer1-plugins-good
     Arch:          gst-libav gst-plugins-good
+- Hardware H.264 encoding is optional. NVIDIA GPUs use the NVIDIA driver's
+  NVENC. AMD and Intel GPUs use VA-API: libva, its DRM library and a driver
+  for the GPU that can encode H.264. Without one, encoding uses the CPU.
+  `isocast doctor` names the encoder found or the reason there is none.
+    Debian/Ubuntu: libva2 libva-drm2, and mesa-va-drivers (AMD) or
+                   intel-media-va-driver-non-free (Intel)
+    Fedora:        libva, and from RPM Fusion mesa-va-drivers-freeworld (AMD)
+                   or intel-media-driver (Intel)
+    Arch:          libva, and mesa (AMD) or intel-media-driver (Intel)
 - PipeWire is optional. Portal screen sharing, microphone and desktop/app
   audio capture, and audio playback use its client library. For screen
   selection also install xdg-desktop-portal with your desktop's backend.
@@ -105,10 +114,9 @@ Where things go
 
 Known gaps in this preview
 --------------------------
-- Recording and streaming use NVIDIA NVENC (H.264) when available and fall
-  back to software encoding (OpenH264, H.264 only) with AAC; previews are
-  decoded in software. VA-API hardware encoding (AMD/Intel) is not supported
-  yet.
+- Recording and streaming are H.264 only, with AAC: NVIDIA NVENC or VA-API
+  (AMD/Intel) when available, else software encoding (OpenH264). Previews
+  are decoded in software. VA-API encoding has been tested on AMD only.
 - The virtual camera needs a v4l2loopback device you set up yourself; Isocast
   never loads the module or asks for root.
 - Updates are manual (install a newer release tarball or .deb).

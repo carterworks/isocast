@@ -176,7 +176,7 @@ print((vpx / "LICENSE").read_text().rstrip())
 print()
 print((vpx / "PATENTS").read_text().rstrip())
 
-section("NVIDIA encoder interface")
+section("NVIDIA encoder and VA-API interfaces")
 print("""The Windows and Linux encoders use NVIDIA's public NVENC API header, vendored from
 nv-codec-headers n13.0.19.0 (API 13.0):
 https://github.com/FFmpeg/nv-codec-headers/blob/n13.0.19.0/include/ffnvcodec/nvEncodeAPI.h
@@ -184,6 +184,17 @@ Only the interface header is bundled. NVIDIA's driver is loaded from the
 operating system, not redistributed with Isocast.
 """)
 header = root / "crates/isocast-platform-windows/native/nvEncodeAPI.h"
+notice = header.read_text().split("*/", 1)[0].splitlines()[1:]
+print("\n".join(line.removeprefix(" *").removeprefix(" ") for line in notice).strip())
+
+print("""
+The Linux VA-API encoder uses declarations from libva 2.24.1
+(https://github.com/intel/libva). libva and the GPU's driver are loaded from
+the operating system, not redistributed with Isocast.
+
+This copyright notice applies to those declarations only:
+""")
+header = root / "crates/isocast-platform-linux/native/va_h264.h"
 notice = header.read_text().split("*/", 1)[0].splitlines()[1:]
 print("\n".join(line.removeprefix(" *").removeprefix(" ") for line in notice).strip())
 

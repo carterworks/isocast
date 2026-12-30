@@ -52,7 +52,7 @@
 | `isocast-engine` | Sessions, clock, recording, scenes, compositor, mixer, plugins |
 | `isocast-platform-macos` | macOS capture, encoding, `CrashSafeWriter` (and legacy `AVAssetWriter`), devices |
 | `isocast-platform-windows` | Windows capture, NVENC / Media Foundation encoding, file writing, devices |
-| `isocast-platform-linux` | Linux capture, NVENC / OpenH264 encoding, file writing, devices |
+| `isocast-platform-linux` | Linux capture, NVENC / VA-API / OpenH264 encoding, file writing, devices |
 | `isocast-mux` | Portable crash-safe fragmented MP4/MOV muxer (Windows and Linux) and deleted-file `Keeper` |
 | `isocast-daemon` | `isocastd`: the engine process and its control socket |
 | `isocast-client` | The client side of the socket, used by the CLI and app |

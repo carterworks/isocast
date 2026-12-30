@@ -71,6 +71,26 @@ fn screen_probe_choice(
     })
 }
 
+/// The hardware encoders that work, with their driver, and why the others
+/// don't. A machine normally has one vendor's GPU, so the reasons matter only
+/// when nothing works: otherwise every machine would get a warning.
+fn hardware_encoders(
+    encoders: &[(&str, std::result::Result<&str, &str>)],
+) -> (Vec<String>, Vec<String>) {
+    let (mut hardware, mut unavailable) = (Vec::new(), Vec::new());
+    for (name, availability) in encoders {
+        match availability {
+            Ok("") => hardware.push((*name).to_owned()),
+            Ok(driver) => hardware.push(format!("{name}: {driver}")),
+            Err(reason) => unavailable.push(format!("{name}: {reason}")),
+        }
+    }
+    if !hardware.is_empty() {
+        unavailable.clear();
+    }
+    (hardware, unavailable)
+}
+
 impl Platform for LinuxPlatform {
     type Frame = Frame;
     type FramePool = FramePool;
@@ -107,13 +127,19 @@ impl Platform for LinuxPlatform {
         browser::doctor_warning()
     }
     fn video_encoders(&self) -> isocast_engine::VideoEncoders {
-        let availability = crate::nvenc::availability();
+        let encoders = [
+            (
+                "NVIDIA NVENC (H.264)",
+                crate::nvenc::availability()
+                    .as_ref()
+                    .map(|()| "")
+                    .map_err(String::as_str),
+            ),
+            ("VA-API (H.264)", crate::vaapi::availability()),
+        ];
+        let (hardware, unavailable) = hardware_encoders(&encoders);
         isocast_engine::VideoEncoders {
-            hardware: if availability.is_ok() {
-                vec!["NVIDIA NVENC (H.264)".into()]
-            } else {
-                Vec::new()
-            },
+            hardware,
             // Report OpenH264 only when usable; doctor_checks() surfaces the
             // missing/broken codec error separately (unavailable is HW-only).
             software: if isocast_openh264::check().is_ok() {
@@ -121,12 +147,7 @@ impl Platform for LinuxPlatform {
             } else {
                 Vec::new()
             },
-            unavailable: availability
-                .as_ref()
-                .err()
-                .map(|reason| format!("NVIDIA NVENC (H.264): {reason}"))
-                .into_iter()
-                .collect(),
+            unavailable,
         }
     }
     fn volume(&self, path: &Path) -> Result<Volume> {

@@ -10,8 +10,8 @@ be on the API, the CLI and MCP, as well as in the app.
   camera DLLs until the installer is signed.
 - **Linux automatic updates.** Today a Linux update is a manual install of
   the newer `.deb`.
-- **Linux VA-API encoding** for AMD and Intel GPUs. Today Linux hardware
-  encoding supports NVENC H.264, with OpenH264 as the software fallback.
+- **HEVC and AV1 encoding on Linux.** Today Linux encodes H.264 only: with
+  NVENC, with VA-API on AMD and Intel GPUs, or with OpenH264 in software.
 - **Faster.** More rounds of [benchmarks against OBS](benchmarks.md) and
   the fixes they point to.
 - **More remote control.** Live video and sound for remote monitors (today the
